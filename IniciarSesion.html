@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Alquiler de Coches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        #container-registro {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px clamp(20px, 5vw, 60px);
+            background-color: #fff;
+            overflow-y: auto;
+        }
+
+        #container-imagen {
+            width: 50%;
+            height: 100%;
+            position: relative;
+        }
+
+        #imagen-der {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #container-imagen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1));
+        }
+
+        .header-registro {
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 30px;
+            margin-top: auto;
+        }
+
+        #logo {
+            width: 180px;
+            margin-bottom: 20px;
+            margin-top: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .formulario {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        input:focus {
+            border-color: #4f7fb3;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(79, 127, 179, 0.1);
+        }
+
+        #btn-login {
+            margin-top: 10px;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            background-color: #4f7fb3;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #btn-login:hover {
+            background-color: #3d638c;
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 25px;
+            margin-bottom: auto;
+            padding-bottom: 20px;
+        }
+
+        .login-link a {
+            color: #4f7fb3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1100px) {
+            #container-registro {
+                width: 55%;
+                padding: 30px;
+            }
+
+            #container-imagen {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 850px) {
+            body {
+                overflow-y: auto;
+                flex-direction: column;
+            }
+
+            #container-registro {
+                width: 100%;
+                height: 100%;
+                padding: 40px 25px;
+                display: flex;
+            }
+
+            #container-imagen {
+                display: none;
+            }
+
+            .header-registro,
+            .formulario {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container-registro">
+
+        <div class="header-registro">
+            <img src="logo.png" alt="logo" id="logo">
+            <h1>Bienvenido de nuevo</h1>
+            <p class="subtitulo">Introduce tus credenciales para acceder</p>
+        </div>
+
+        <div class="formulario">
+            <div class="campo">
+                <label for="email-input">Correo electrónico</label>
+                <input type="email" id="email-input" name="email" placeholder="hola@ejemplo.com" required>
+            </div>
+
+            <div class="campo">
+                <label for="password-input">Contraseña</label>
+                <input type="password" id="password-input" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="button" id="btn-login" onclick="iniciarSesion()">Entrar</button>
+        </div>
+
+        <div class="login-link">
+            <p>¿Aún no tienes cuenta? <a href="Registrarse.html">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <div id="container-imagen">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=2070&auto=format&fit=crop"
+            alt="Interior coche" id="imagen-der">
+    </div>
+
+    <script>
+        /*
+            1. Recuperar los values
+            2. Comprobar que el correo no este vacio. Si esta vacion enviar Alert
+            3. Hacer llamada al servidor
+            4. Comprobar si el inicio de sesion es correcto. Es correcto si idUsuario >= 0 y si 
+            inicio correcto == 1
+            5. Si el inicio de sesion es correcto guardamos el idUsuario
+            6. Si no es correcto poner una alert para que vuelva a introducirlo
+        */
+        function iniciarSesion() {
+
+            // 1️.
+            const correo = document.getElementById('email-input').value.trim();
+            const pwd = document.getElementById('password-input').value.trim();
+
+            // 2️.
+            if (!correo) {
+                alert("Introduce un correo electrónico.");
+                return;
+            }
+
+            if (!pwd) {
+                alert("Introduce la contraseña.");
+                return;
+            }
+
+            const url = `http://localhost:8080/iniciarSesion?correo=${correo}&contrasena=${pwd}`;
+
+            console.log("URL: " + url);
+
+            // 3.
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Error de servidor");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+
+                    let id = data.idUsuario;
+                    let verificacion = data.inicioSesionCorrecto;
+                    // 4 inicio de seción correcto
+                    if (id >= 0 && verificacion == 1) {
+                        localStorage.setItem("idPropio", id);
+                        window.location.href = "PantallaPrincipal.html";
+                    } else {
+                        // Inicio de sección incorrecto
+                        alert("Correo o contraseña incorrectos");
+                    }
+                })
+                .catch(error => {
+                    console.error(error);
+                    alert("No se ha podido conectar con el servidor.");
+                });
+        }
+    </script>
+</body>
+
+</html>

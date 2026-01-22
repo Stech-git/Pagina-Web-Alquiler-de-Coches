@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler Wasabi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --primary-light: #2a5298;
+            --accent: #00d2ff;
+            --bg-page: #f0f2f5;
+            --occupied-bg: #fee2e2;
+            --occupied-text: #dc2626;
+            --text-main: #1f2937;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .barra-navegacion {
+            width: 100%;
+            height: 70px;
+            background-color: #1e3c72;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contenedor-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 5px;
+        }
+
+        .caja-logo {
+            background-color: #362c2b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .texto-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .contenedor-iconos {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .boton-icono {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .boton-icono svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+            transition: fill 0.3s ease;
+        }
+
+        .boton-icono:hover svg {
+            fill: #a5c9ff;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .barra-navegacion {
+                padding: 0 20px;
+            }
+
+            .texto-logo {
+                display: none;
+            }
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .wasabi-card {
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-alquiler {
+            background: var(--primary);
+            color: white;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .titulos h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .titulos p {
+            margin: 5px 0 0 0;
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .icono-coche {
+            font-size: 2.5rem;
+            opacity: 0.2;
+        }
+
+        .calendario-container {
+            padding: 40px;
+        }
+
+        .month-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .month-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-nav {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .semana {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .semana span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .grid-dias {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .dia {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .dia:hover:not(.ocupado):not(.seleccionado) {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .ocupado {
+            background-color: var(--occupied-bg);
+            color: var(--occupied-text);
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .ocupado::before {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 2px;
+            background: var(--occupied-text);
+            transform: rotate(-45deg);
+            opacity: 0.3;
+        }
+
+        .inicio-sel,
+        .fin-sel {
+            background-color: var(--primary) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.4);
+            transform: scale(1.1);
+            z-index: 10;
+            font-weight: 700;
+        }
+
+        .en-rango {
+            background-color: #dbeafe;
+            color: var(--primary);
+            border-radius: 0;
+        }
+
+        .en-rango:first-of-type {
+            border-radius: 12px 0 0 12px;
+        }
+
+        .en-rango:last-of-type {
+            border-radius: 0 12px 12px 0;
+        }
+
+        .vacio {
+            pointer-events: none;
+        }
+
+        .footer-action {
+            background: #f8fafc;
+            padding: 30px 40px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .inputs-container {
+            display: flex;
+            gap: 15px;
+            flex-grow: 1;
+        }
+
+        .input-box {
+            flex: 1;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .input-value {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .btn-confirmar {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.15);
+            transition: 0.2s;
+            height: 100%;
+        }
+
+        .btn-confirmar:hover:not(:disabled) {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-confirmar:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        @media (max-width: 600px) {
+            .footer-action {
+                flex-direction: column;
+            }
+
+            .inputs-container,
+            .btn-confirmar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="barra-navegacion">
+        <a href="PantallaPrincipal.html" class="contenedor-logo">
+            <span class="caja-logo">WASABI</span><span class="texto-logo">RENTING</span>
+        </a>
+        <div class="contenedor-iconos">
+            <button class="boton-icono" title="Favoritos" onclick="window.location.href='PantallaFavoritos.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Mis Vehículos" onclick="window.location.href='PantallaSubirCoche.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Mi Perfil" onclick="window.location.href='PantallaPerfil.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Cerrar sesión" onclick="cerrarSesion()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5v-2H5V5h5V3zm10.59 9L17 8.41V11H9v2h8v2.59L20.59 12z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wasabi-card">
+            <div class="header-alquiler">
+                <div class="titulos">
+                    <h1>Finalizar tu Alquiler</h1>
+                    <p>Vehículo seleccionado</p>
+                </div>
+                <i class="fas fa-car icono-coche"></i>
+            </div>
+
+            <div class="calendario-container">
+                <div class="month-controls">
+                    <button class="btn-nav" id="btnPrev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="month-name" id="tituloMes">CARGANDO...</div>
+                    <button class="btn-nav" id="btnNext"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="semana">
+                    <span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span>
+                </div>
+
+                <div class="grid-dias" id="contenedorDias"></div>
+            </div>
+
+            <div class="footer-action">
+                <div class="inputs-container">
+                    <div class="input-box">
+                        <span class="input-label">Recogida</span>
+                        <span class="input-value" id="txtInicio">--/--</span>
+                    </div>
+                    <div class="input-box">
+                        <span class="input-label">Devolución</span>
+                        <span class="input-value" id="txtFinal">--/--</span>
+                    </div>
+                </div>
+
+                <button class="btn-confirmar" id="btnAction" onclick="enviarReserva()" disabled>
+                    Confirmar Reserva
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const idCoche = localStorage.getItem("idCocheVerInfo");
+        const idPropio = localStorage.getItem("idPropio");
+        const PRECIO_DIA = localStorage.getItem("precioDiaCocheSeleccionado");
+
+        const tituloMes = document.getElementById('tituloMes');
+        const contenedorDias = document.getElementById('contenedorDias');
+        const txtInicio = document.getElementById('txtInicio');
+        const txtFinal = document.getElementById('txtFinal');
+        const btnAction = document.getElementById('btnAction');
+
+        let fechaActual = new Date();
+        const mesesNombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        let diaInicioInputUsuario = null;
+        let diaFinInputUsuario = null;
+
+        let intervalosOcupados = [];
+
+        async function cargarYRenderizar() {
+            const mes = fechaActual.getMonth();
+            const mesNombre = mesesNombres[mes];
+            const anio = fechaActual.getFullYear();
+
+            tituloMes.innerText = `${mesNombre} ${anio}`;
+
+            // Mensaje de carga mientras esperamos
+            contenedorDias.innerHTML = '<div style="grid-column: span 7; padding:40px; text-align:center; color:#888;">Cargando disponibilidad...</div>';
+
+
+            const url = `http://localhost:8080/verFechasLibres?idCoche=${idCoche}&mes=${mesNombre}&anio=${anio}`;
+
+            // ejemplo seria tipo const url = "http://localhost:8080/verFechasLibres?idCoche=1&mes=enero&anio=2026";
+
+            try {
+                // El codigo se pausa hasta recibir los datos
+                const respuesta = await fetch(url);
+
+                if (respuesta.ok) {
+                    const data = await respuesta.json();
+
+                    // Comprobamos que sea una lista válida 
+                    if (Array.isArray(data)) {
+                        intervalosOcupados = data;
+                        console.log("Datos recibidos:", intervalosOcupados);
+                    } else {
+                        intervalosOcupados = [];
+                    }
+                } else {
+                    console.error("Error del servidor:", respuesta.status);
+                    intervalosOcupados = [];
+                }
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                intervalosOcupados = [];
+            }
+
+            // Pintamos el calendario
+            renderizarCalendario();
+        }
+
+        function renderizarCalendario() {
+            contenedorDias.innerHTML = '';
+
+            // Obtenemos el mes y el año actual
+            const anio = fechaActual.getFullYear();
+
+            // Devuelve el mes, siendo enero el 0, y obteniendo el indice del mes actual lo coge de la lista meses
+            const mes = fechaActual.getMonth();
+
+            // Obtenemos el primer dia de la semana de este mes y este año. Obtenemos el día y 
+            // mediante getDay obtenemos si es doming(0) Lunes(1) ...
+            let primerDiaSemana = new Date(anio, mes, 1).getDay();
+
+            /*
+                Para estados unidos la semana empieza el domingo, pero como nostros
+                queremos pintar el lunes como el primer dia tenemos que restarle 1,
+                es decir, Lunes sería (1), pero como queremos que sea el primero (para no empezar la semana con domingo)
+                hay que restarle 1. 
+                Es por eso que si es domingo nosotros lo colocamos como 6, ya que daría error al hacer 0-1
+            */
+            // Si el primer dia de la semana empieza el domingo, nostros
+            if (primerDiaSemana === 0) {
+                primerDiaSemana = 6;
+            } else {
+                primerDiaSemana = primerDiaSemana - 1;
+            }
+
+
+
+            /*
+                Para calcular los dias totales del mes le pedimos mediante getDate, que vaya al mes siguiente
+                y que nos de el dia anterior al día 1. Dandonos asi el total de dias del mes anterior.
+            */
+            const diasTotales = new Date(anio, mes + 1, 0).getDate();
+
+
+            /*
+                Como el primer dia 1 de ese més puede ser lunes, miercoles jueves o lo que sea, tenemos
+                que pintar vacio esos dias anteriores al dia 1. Para saber cuantos cuadrados hay que 
+                pintar lo hacemos mediante un bucle for y hasta el indice de el día de la primera Semana
+
+            */
+            for (let i = 0; i < primerDiaSemana; i++) {
+                const div = document.createElement('div');
+                div.classList.add('vacio');
+                contenedorDias.appendChild(div);
+            }
+
+            // Pintamos los días que no son vacios
+
+            /*
+                Todo elemento es clickeable, pero al aplicar la class dia colocamos 
+                ese elemenot como clickeable, pero es unicamente para animacion. La cosa
+                es que cuando tu pulsas puedes añadir un listener a cada div que creas,
+                para así poder recibir la info de cual se ha pulsado. Es decir, que cuando pulses
+                cualquier div hay un listener que te dice que dia es el que estas pulsando exactamente
+            */
+            for (let dia = 1; dia <= diasTotales; dia++) {
+                const div = document.createElement('div');
+                div.classList.add('dia');
+                div.innerText = dia;
+
+                /*
+                    El dia indice 0.[0] equivale al dia de incio y 0.[1] equivale al dia fin.
+                    Recorremos cada intervalo de dias que esta ocupado el coche, que nos ha 
+                    devuelto la api
+                */
+                let estaOcupado = false;
+                for (let intervalo of intervalosOcupados) {
+                    let inicioInter = intervalo[0];
+                    let finInter = intervalo[1];
+                    if (inicioInter <= finInter) {
+                        // Si el dia actual que se va a pintar se encuentra dentro de uno
+                        // de los intervalos en los que el coche esta alquilado, lo marcamos
+                        // la variable como true
+                        if (dia >= inicioInter && dia <= finInter) {
+                            estaOcupado = true;
+                        }
+
+                    }
+                }
+                // Si esta ocupado añadimo una class que pinta de rojo ese div
+                if (estaOcupado) {
+                    div.classList.add('ocupado');
+                    div.title = "Vehículo no disponible";
+                    // Si el coche no esta ocupado    
+                } else {
+                    // si el dia que se va a pintar coincide con el que ha clickeado el usuario, le añadimos una clase
+                    if (diaInicioInputUsuario === dia) {
+                        div.classList.add('inicio-sel');
+                    }
+                    // Si el dia que se va a pintar coincide con el utlimo que ha clickeado el usuario, le añaidmos otra clase
+                    if (diaFinInputUsuario === dia) {
+                        div.classList.add('fin-sel');
+                    }
+
+                    /*
+                        Basicamente este if comprueba si el día que se va a pintar se encuentra entre el intervalo de 
+                        dia inicio y dia final. Y si es así aplica otra clase
+                    */
+                    if (diaInicioInputUsuario && diaFinInputUsuario && dia > diaInicioInputUsuario && dia < diaFinInputUsuario) {
+                        div.classList.add('en-rango');
+                    }
+
+                    // A cada div (cada día) le añadimos un listener de tipo click, si pulsan llama a la funcion gestionarClick y le pasa el día
+                    div.addEventListener('click', () => gestionarClick(dia));
+                }
+                contenedorDias.appendChild(div);
+            }
+        }
+
+        /*
+            Si clickeas una vez lo considera como fecha inicio, si clickeas por segunda vez lo tomará como
+            fecha final y si clickeas una tercera vez esta función lo tomará como que quieres reinciar
+            tanto la fecha de incio como la fecha final.
+
+        */
+        function gestionarClick(dia) {
+
+            /*
+                Si el diaIncicioInputUsuario esta null significa que quiere registrar la fecha de inicio, o 
+                si ya ha creado un intervalo y pulsa por tercera vez otro div se tomara como ese div como fecha de 
+                inicio eliminarndo la fecha final anterior
+            */
+            if (diaInicioInputUsuario === null || (diaInicioInputUsuario !== null && diaFinInputUsuario !== null)) {
+                diaInicioInputUsuario = dia;
+                diaFinInputUsuario = null;
+                txtFinal.innerText = "--/--";
+                btnAction.disabled = true;
+                // Si el usuari pulsa un dia anterior al dia que tenia registrado como diaInicial, actualizaremos ese dia incial a 
+                // al dia que ha pulsado antes que es menor    
+            } else if (dia < diaInicioInputUsuario) {
+                diaInicioInputUsuario = dia;
+                // Si has pulsado una vez y ya has selccionado fecha inicio, falta seleccionar la fecha final 
+            } else {
+                if (validarRangoSinOcupados(diaInicioInputUsuario, dia)) {   // le pasamos el dia inciio y el diaFinal (que es día) y comprobamos que no haya intervalos
+                    diaFinInputUsuario = dia;
+                    btnAction.disabled = false;
+                } else {
+                    alert("El intervalo seleccionado contiene días ocupados.");
+                    return;
+                }
+            }
+            actualizarTextos();
+            renderizarCalendario();
+        }
+
+        function validarRangoSinOcupados(diaInicioSeleccionado, diaFinSeleccionado) {
+
+            // Recorre dia a dia el rango que el usuario a seleccionado
+            for (let diaAComprobar = diaInicioSeleccionado; diaAComprobar <= diaFinSeleccionado; diaAComprobar++) {
+
+                // recorremos los intervalos para comprobar que este dia que estamos viendo no este ocupado
+                for (let reserva of intervalosOcupados) {
+
+                    let inicioOcupado = reserva[0];
+                    let finOcupado = reserva[1];
+
+                    // Comprobamos que es correcto el intervalo
+                    if (inicioOcupado <= finOcupado) {
+
+                        // Comprbamos si se encuentra dentro del intervalo
+                        if (diaAComprobar >= inicioOcupado && diaAComprobar <= finOcupado) {
+
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
+        // Actualiza los inputs de recogida y devolución
+        function actualizarTextos() {
+            const anio = fechaActual.getFullYear();
+            const mes = fechaActual.getMonth() + 1;
+
+            if (diaInicioInputUsuario) txtInicio.innerText = `${diaInicioInputUsuario}/${mes}/${anio}`;
+            else txtInicio.innerText = "--/--";
+
+            if (diaFinInputUsuario) txtFinal.innerText = `${diaFinInputUsuario}/${mes}/${anio}`;
+            else txtFinal.innerText = "--/--";
+        }
+
+        async function enviarReserva() {
+
+            const anio = fechaActual.getFullYear();
+            const mes = String(fechaActual.getMonth() + 1).padStart(2, '0');
+            const diaIni = String(diaInicioInputUsuario).padStart(2, '0');
+            const diaFin = String(diaFinInputUsuario).padStart(2, '0');
+
+            // Para cumplir el foramto date
+            const fechaInicioStr = `${anio}-${mes}-${diaIni}`;
+            const fechaFinalStr = `${anio}-${mes}-${diaFin}`;
+
+            // Calcular Precio total
+            const dias = diaFinInputUsuario - diaInicioInputUsuario + 1;
+            const precioTotal = dias * PRECIO_DIA;
+
+            const url = `http://localhost:8080/crearAlquiler?idCoche=${idCoche}&idAlquilador=${idPropio}&fechaInicio=${fechaInicioStr}&fechaFinal=${fechaFinalStr}&precioTotal=${precioTotal}`;
+
+            console.log("Enviando reserva a:", url);
+
+            try {
+
+                const respuesta = await fetch(url);
+
+                if (respuesta.ok) {
+                    // Si devuelve un número filas afectadas, todo fue bien
+                    const resultado = await respuesta.json();
+                    if (resultado > 0) {
+                        alert(`¡RESERVA COMPLETADA!\n\nVehículo: ${idCoche}\nFechas: ${fechaInicioStr} al ${fechaFinalStr}\nTotal: ${precioTotal}€`);
+                        // Recargar para actualizar los días rojos
+                        cargarYRenderizar();
+                        // Resetear selección
+                        diaInicioInputUsuario = null;
+                        diaFinInputUsuario = null;
+                        actualizarTextos();
+                        btnAction.disabled = true;
+                        btnAction.innerText = "Confirmar Reserva";
+                    }
+                } else {
+                    // Si el servidor lanza una excepción (MiExcepcion), intentamos leer el mensaje
+                    const errorData = await respuesta.json(); // Tu backend suele devolver un JSON de error
+                    alert("Error al reservar: " + (errorData.message || "Conflicto de fechas o datos inválidos"));
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Error de conexión con el servidor");
+            }
+        }
+
+
+
+        /*  
+            Cuando pulsas el botón (La flecha izq o der) le restas - 1 al mes de la variable fechaActual, por tanto cuando llamas a la función 
+            renderizar esta pinta el mes anterior y pasa lo mismo con el otro botón solo que al revés. 
+
+            Js tiene una funcion que cuando detecta que vas a solicitar un mes anterior a enero, es decir,
+            enero es [0] entonces al realizar 0 - 1 = -1 el propio setMonth cambio el año restandole 1 
+
+        */
+        document.getElementById('btnPrev').addEventListener('click', () => {
+            fechaActual.setMonth(fechaActual.getMonth() - 1);
+            // Reiniciamos todo
+            diaInicioInputUsuario = null; diaFinInputUsuario = null; actualizarTextos(); btnAction.disabled = true;
+            cargarYRenderizar();
+        });
+
+        document.getElementById('btnNext').addEventListener('click', () => {
+            fechaActual.setMonth(fechaActual.getMonth() + 1);
+            // Reiniciamos todo
+            diaInicioInputUsuario = null; diaFinInputUsuario = null; actualizarTextos(); btnAction.disabled = true;
+            cargarYRenderizar();
+        });
+
+        cargarYRenderizar();
+
+        // cierre de sesión
+        function cerrarSesion() {
+            localStorage.removeItem("idPropio");
+            localStorage.removeItem("idCocheVerInfo");
+            localStorage.removeItem("idCocheEditar");
+
+            window.location.href = "IniciarSesion.html";
+        }
+    </script>
+</body>
+
+</html>

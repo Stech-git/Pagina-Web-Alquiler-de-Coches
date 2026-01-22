@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario - WASABI Renting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .barra-navegacion {
+            width: 100%;
+            height: 70px;
+            background-color: #1e3c72;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contenedor-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 5px;
+        }
+
+        .caja-logo {
+            background-color: #362c2b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .texto-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .contenedor-iconos {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .boton-icono {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .boton-icono svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+            transition: fill 0.3s ease;
+        }
+
+        .boton-icono:hover svg {
+            fill: #a5c9ff;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .barra-navegacion {
+                padding: 0 20px;
+            }
+
+            .texto-logo {
+                display: none;
+            }
+        }
+
+
+        .contenedor-principal {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: calc(100vh - 70px);
+            padding: 40px 5%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            gap: 40px;
+        }
+
+        .cabecera-seccion {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .titulo-pagina {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3c72;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .linea-titulo {
+            width: 80px;
+            height: 5px;
+            background-color: #1e3c72;
+            border-radius: 3px;
+        }
+
+        .tarjeta-perfil {
+            background: white;
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-perfil {
+            flex: 0 0 30%;
+            background: linear-gradient(160deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .contenedor-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+        }
+
+        .badge-rol {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .info-perfil {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .label-small {
+            font-size: 0.75rem;
+            color: #8898aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        p.dato-usuario,
+        p.dato-texto-grande,
+        p.valor-footer {
+            margin: 0;
+        }
+
+        .fila-usuario {
+            margin-bottom: 35px;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 25px;
+        }
+
+        .dato-usuario {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3c72;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            word-break: break-word;
+        }
+
+        .grid-nombres {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        .dato-texto-grande {
+            font-size: 1.4rem;
+            color: #32325d;
+            font-weight: 500;
+        }
+
+        .fila-footer {
+            background-color: #f6f9fc;
+            border-radius: 12px;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            border: 1px solid #eef2f7;
+        }
+
+        .caja-dato-footer {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contenedor-dato {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .valor-footer {
+            font-weight: 600;
+            color: #525f7f;
+            font-size: 1rem;
+            word-break: break-all;
+        }
+
+        .contenedor-dato svg {
+            min-width: 20px;
+            width: 20px;
+            height: 20px;
+            fill: #1e3c72;
+            opacity: 0.7;
+        }
+
+        .grid-coches {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-coche {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .card-coche:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-imagen {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            background-color: #f8f9fa;
+        }
+
+        .card-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .card-info p {
+            margin: 0;
+        }
+
+        .card-modelo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #002c5f;
+            line-height: 1.2;
+        }
+
+        .card-subtitulo {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 400;
+            text-transform: capitalize;
+        }
+
+        .card-precio-row {
+            display: flex;
+            align-items: baseline;
+            margin-top: 5px;
+            gap: 5px;
+        }
+
+        .precio-numero {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #002c5f;
+        }
+
+        .precio-texto {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .card-tags-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tag-info {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .card-botones {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+        .btn-card {
+            flex: 1;
+            padding: 12px 0;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-ver {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        .btn-ver:hover {
+            background-color: #162d55;
+        }
+
+        .btn-eliminar-coche {
+            background-color: transparent;
+            border: 2px solid #e5e7eb;
+            color: #dc3545;
+        }
+
+        .btn-eliminar-coche:hover {
+            background-color: #fff5f5;
+            border-color: #dc3545;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            color: #888;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-editar-perfil {
+            margin-top: 8px;
+            margin-bottom: 14px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .btn-editar-perfil:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 950px) {
+            .tarjeta-perfil {
+                flex-direction: column;
+                width: 95%;
+            }
+
+            .sidebar-perfil {
+                width: 100%;
+                flex-direction: row;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .contenedor-avatar {
+                width: 80px;
+                height: 80px;
+                margin: 0;
+            }
+
+            .info-perfil {
+                padding: 30px;
+            }
+
+            .grid-nombres,
+            .fila-footer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .sidebar-perfil {
+                flex-direction: column;
+            }
+
+            .grid-coches {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="barra-navegacion">
+        <a href="PantallaPrincipal.html" class="contenedor-logo">
+            <span class="caja-logo">WASABI</span><span class="texto-logo">RENTING</span>
+        </a>
+        <div class="contenedor-iconos">
+            <button class="boton-icono" title="Favoritos" onclick="window.location.href='PantallaFavoritos.html'"><svg
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg></button>
+            <button class="boton-icono" title="Mis Vehículos" onclick="window.location.href='PantallaSubirCoche.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
+                </svg></button>
+            <button class="boton-icono" title="Mi Perfil" onclick="window.location.href='PantallaPerfil.html'"><svg
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Cerrar sesión" onclick="cerrarSesion()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5v-2H5V5h5V3zm10.59 9L17 8.41V11H9v2h8v2.59L20.59 12z" />
+                </svg>
+            </button>
+
+        </div>
+    </nav>
+
+    <div class="contenedor-principal">
+
+        <div class="cabecera-seccion">
+            <h1 class="titulo-pagina">PERFIL</h1>
+            <div class="linea-titulo"></div>
+        </div>
+
+        <div class="tarjeta-perfil">
+            <div class="sidebar-perfil">
+                <div class="contenedor-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80"
+                        alt="Foto Perfil" class="avatar-img">
+                </div>
+
+                <button class="btn-editar-perfil" onclick="window.location.href='PantallaEditarPerfil.html'">
+                    Editar perfil
+                </button>
+
+                <div class="badge-rol">CLIENTE</div>
+            </div>
+
+            <div class="info-perfil">
+                <div class="fila-usuario">
+                    <span class="label-small">Nombre de Usuario</span>
+                    <p class="dato-usuario" id="nombre-usuario">@cargando...</p>
+                </div>
+
+                <div class="grid-nombres">
+                    <div>
+                        <span class="label-small">Nombre</span>
+                        <p class="dato-texto-grande" id="nombre-solo">-</p>
+                    </div>
+                    <div>
+                        <span class="label-small">Apellidos</span>
+                        <p class="dato-texto-grande" id="apellidos">-</p>
+                    </div>
+                </div>
+
+                <div class="fila-footer">
+                    <div class="caja-dato-footer">
+                        <span class="label-small">Correo Electrónico</span>
+                        <div class="contenedor-dato">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                            <p class="valor-footer" id="correo-electronico">-</p>
+                        </div>
+                    </div>
+
+                    <div class="caja-dato-footer">
+                        <span class="label-small">Miembro desde</span>
+                        <div class="contenedor-dato">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z" />
+                            </svg>
+                            <p class="valor-footer" id="fecha">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cabecera-seccion" style="margin-top: 40px;">
+            <h1 class="titulo-pagina">MIS VEHÍCULOS</h1>
+            <div class="linea-titulo"></div>
+        </div>
+
+        <div id="gridMisCoches" class="grid-coches">
+        </div>
+
+        <div id="mensajeSinCoches" class="empty-state">
+            <h2>No tienes vehículos publicados</h2>
+            <p>Sube tu coche ahora y empieza a ganar dinero.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const nombreUsuario = document.getElementById("nombre-usuario");
+        const nombreSolo = document.getElementById("nombre-solo");
+        const apellidos = document.getElementById("apellidos");
+        const correoElectronico = document.getElementById("correo-electronico");
+        const fecha = document.getElementById("fecha");
+        const gridCoches = document.getElementById("gridMisCoches");
+        const msgSinCoches = document.getElementById("mensajeSinCoches");
+
+        iniciar();
+
+        function iniciar() {
+            // SESIÓN NO INICIADA
+            const id = localStorage.getItem("idPropio");
+
+            if (!id || id === "null") {
+                alert("No hay sesión iniciada. Inicia sesión para ver tu perfil.");
+                window.location.href = "IniciarSesion.html";
+                return;
+            }
+
+            cargarPerfil(id);
+            cargarMisCoches(id);
+        }
+
+        function cargarPerfil(id) {
+            const url = `http://localhost:8080/verInfoUsuario?idUsuario=${id}`;
+            console.log("URL:", url);
+
+            fetch(url)
+                .then((response) => {
+                    if (!response.ok) throw new Error("Error al cargar el perfil");
+                    return response.json();
+                })
+                .then((data) => {
+                    if (!data) {
+                        alert("No se ha podido cargar la información del usuario.");
+                        return;
+                    }
+
+                    nombreUsuario.textContent = data.nombreUsuario ?? "No disponible";
+                    nombreSolo.textContent = data.nombre ?? "No disponible";
+                    apellidos.textContent = data.apellidos ?? "No disponible";
+                    correoElectronico.textContent = data.correoElectronico ?? "No disponible";
+                    fecha.textContent = data.fechaCreacion ?? "No disponible";
+                })
+                .catch((error) => {
+                    console.error(error);
+                    alert("No se ha podido conectar con el servidor. Inténtalo más tarde.");
+                });
+        }
+
+        function cargarMisCoches(id) {
+            const urlCoches = `http://localhost:8080/listarCochesUsuario?idUsuario=${id}`;
+
+            fetch(urlCoches)
+                .then((response) => {
+                    if (!response.ok) throw new Error("Error al cargar coches");
+                    return response.json();
+                })
+                .then((listaCoches) => {
+                    gridCoches.innerHTML = "";
+
+                    if (!Array.isArray(listaCoches) || listaCoches.length === 0) {
+                        msgSinCoches.style.display = "flex";
+                        gridCoches.style.display = "none";
+                        return;
+                    }
+
+                    msgSinCoches.style.display = "none";
+                    gridCoches.style.display = "grid";
+
+                    listaCoches.forEach((coche) => {
+                        const idCoche = coche.id;
+                        const imagen = coche.urlImagen;
+                        const modelo = coche.modelo;
+                        const subtitulo = `${coche.marca} • ${coche.color}`;
+                        const precioDia = `${coche.precioDia} €`;
+                        const anio = (coche.fechaDeMatriculacion || "").split("-")[0] || "-";
+                        const marchas = coche.marchas ?? "-";
+                        const etiqueta = `Etiqueta ${coche.etiqueta ?? "-"}`;
+
+                        const tarjetaHTML = `
+            <div class="card-coche">
+              <div class="card-imagen">
+                <img src="${imagen}" alt="${modelo}">
+              </div>
+
+              <div class="card-info">
+                <p class="card-modelo">${modelo}</p>
+                <p class="card-subtitulo">${subtitulo}</p>
+
+                <div class="card-precio-row">
+                  <p class="precio-numero">${precioDia}</p>
+                  <p class="precio-texto">/ día</p>
+                </div>
+
+                <div class="card-tags-row">
+                  <p class="tag-info">${anio}</p>
+                  <p class="tag-info">${marchas}</p>
+                  <p class="tag-info">${etiqueta}</p>
+                </div>
+
+                <div class="card-botones">
+                    <button class="btn-card btn-eliminar-coche" onclick="eliminarCoche(${idCoche})">
+                        Eliminar
+                    </button>
+
+                  <button class="btn-card btn-ver" onclick="verDetalleCochePropietario(${idCoche})">
+                    Ver Detalles
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+                        gridCoches.innerHTML += tarjetaHTML;
+                    });
+                })
+                .catch((error) => console.error(error));
+        }
+
+        function verDetalleCochePropietario(id) {
+            localStorage.setItem("idCocheVerInfo", id);
+            window.location.href = "PantallaVerInfoCochePropietario.html";
+        }
+
+        function eliminarCoche(idCoche) {
+            if (!confirm("¿Seguro que quieres eliminar este coche?")) return;
+
+            const url = `http://localhost:8080/eliminarCoche?idCoche=${idCoche}`;
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) throw new Error("Error al eliminar coche");
+                    return response.text();
+                })
+                .then(() => {
+                    alert("Coche eliminado correctamente");
+                    cargarMisCoches(localStorage.getItem("idPropio"));
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("No se pudo eliminar el coche");
+                });
+        }
+
+        // cierre de sesión
+        function cerrarSesion() {
+            localStorage.removeItem("idPropio");
+            localStorage.removeItem("idCocheVerInfo");
+            localStorage.removeItem("idCocheEditar");
+
+            window.location.href = "IniciarSesion.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

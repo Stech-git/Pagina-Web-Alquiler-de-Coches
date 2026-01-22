@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar coche - WASABI Renting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .barra-navegacion {
+            width: 100%;
+            height: 70px;
+            background-color: #1e3c72;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contenedor-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 5px;
+        }
+
+        .caja-logo {
+            background-color: #362c2b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .texto-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .contenedor-iconos {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .boton-icono {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .boton-icono svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+            transition: fill 0.3s ease;
+        }
+
+        .boton-icono:hover svg {
+            fill: #a5c9ff;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .barra-navegacion {
+                padding: 0 20px;
+            }
+
+            .texto-logo {
+                display: none;
+            }
+        }
+
+        .contenedor-principal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            min-height: calc(100vh - 70px);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            gap: 25px;
+        }
+
+        .cabecera-seccion {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .titulo-pagina {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3c72;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .linea-titulo {
+            width: 80px;
+            height: 5px;
+            background-color: #1e3c72;
+            border-radius: 3px;
+        }
+
+        .tarjeta-formulario {
+            background: white;
+            width: 90%;
+            max-width: 1100px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eef2f7;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .panel-izq {
+            padding: 45px;
+            background: linear-gradient(160deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .panel-izq h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .panel-izq p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nota {
+            font-size: 12px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .panel-der {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .fila {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #556;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.25s ease;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #1e3c72;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(30, 60, 114, 0.12);
+        }
+
+        .acciones {
+            margin-top: 8px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, background-color 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        .btn-primario {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-primario:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+
+        .btn-secundario {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        .btn-secundario:hover {
+            background-color: #162d55;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 950px) {
+            .tarjeta-formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-izq {
+                padding: 30px;
+            }
+
+            .panel-der {
+                padding: 30px;
+            }
+
+            .fila {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="barra-navegacion">
+        <a href="PantallaPrincipal.html" class="contenedor-logo">
+            <span class="caja-logo">WASABI</span>
+            <span class="texto-logo">RENTING</span>
+        </a>
+
+        <div class="contenedor-iconos">
+            <button class="boton-icono" title="Favoritos" onclick="window.location.href='PantallaFavoritos.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </button>
+
+            <button class="boton-icono" title="Subir coche" onclick="window.location.href='PantallaSubirCoche.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
+                </svg>
+            </button>
+
+            <button class="boton-icono" title="Mi Perfil" onclick="window.location.href='PantallaPerfil.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Cerrar sesión" onclick="cerrarSesion()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5v-2H5V5h5V3zm10.59 9L17 8.41V11H9v2h8v2.59L20.59 12z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="contenedor-principal">
+        <div class="cabecera-seccion">
+            <h1 class="titulo-pagina">EDITAR COCHE</h1>
+            <div class="linea-titulo"></div>
+        </div>
+
+        <div class="tarjeta-formulario">
+            <div class="panel-izq">
+                <span class="badge">Edición</span>
+                <h2>Actualiza tu vehículo</h2>
+                <p>
+                    Modifica los datos del coche y guarda los cambios.
+                </p>
+                <p class="nota" id="estado-carga">Cargando información del coche...</p>
+            </div>
+
+            <div class="panel-der">
+                <div class="fila">
+                    <div class="campo">
+                        <label for="marca">Marca</label>
+                        <select id="marca">
+                            <option value="">Selecciona marca</option>
+                            <option>Toyota</option>
+                            <option>Renault</option>
+                            <option>Volkswagen</option>
+                            <option>Hyundai</option>
+                            <option>Seat</option>
+                            <option>Peugeot</option>
+                            <option>Audi</option>
+                            <option>BMW</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="modelo">Modelo</label>
+                        <input id="modelo" type="text" placeholder="Ej: Seat Ibiza" />
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="color">Color</label>
+                        <select id="color">
+                            <option value="">Selecciona color</option>
+                            <option>blanco</option>
+                            <option>negro</option>
+                            <option>gris</option>
+                            <option>plateado</option>
+                            <option>azul</option>
+                            <option>rojo</option>
+                            <option>naranja</option>
+                            <option>amarillo</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="numeroDePlazas">Número de plazas</label>
+                        <input id="numeroDePlazas" type="number" min="1" placeholder="Ej: 5" />
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="fechaDeMatriculacion">Fecha de matriculación</label>
+                        <input id="fechaDeMatriculacion" type="date" />
+                    </div>
+                    <div class="campo">
+                        <label for="kilometraje">Kilometraje</label>
+                        <input id="kilometraje" type="number" min="0" placeholder="Ej: 15000" />
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="etiqueta">Etiqueta</label>
+                        <select id="etiqueta">
+                            <option value="">Selecciona etiqueta</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>ECO</option>
+                            <option>0</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="precioDia">Precio / día (€)</label>
+                        <input id="precioDia" type="number" min="0" step="0.01" placeholder="Ej: 45.00" />
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="consumo">Consumo</label>
+                        <select id="consumo">
+                            <option value="">Selecciona consumo</option>
+                            <option>Electrico</option>
+                            <option>Gasolina</option>
+                            <option>Diésel</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="marchas">Marchas</label>
+                        <select id="marchas">
+                            <option value="">Selecciona transmisión</option>
+                            <option>Manual</option>
+                            <option>Automático</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="disponible">Disponible</label>
+                        <select id="disponible">
+                            <option value="true">Sí</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="urlImagen">URL Imagen</label>
+                        <input id="urlImagen" type="url" placeholder="https://..." />
+                    </div>
+                </div>
+
+                <div class="acciones">
+                    <button class="btn btn-primario" type="button" onclick="guardarCambios()">Guardar cambios</button>
+                    <button class="btn btn-secundario" type="button"
+                        onclick="window.location.href='PantallaPrincipal.html'">Volver</button>
+                </div>
+
+                <p class="nota" id="nota-estado"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const notaEstado = document.getElementById("nota-estado");
+        const estadoCarga = document.getElementById("estado-carga");
+
+        // Sesión
+        const idPropietario = localStorage.getItem("idPropio");
+        if (!idPropietario || idPropietario === "null") {
+            alert("No hay sesión iniciada. Inicia sesión para editar un coche.");
+            window.location.href = "IniciarSesion.html";
+        }
+
+        // Id del coche a editar 
+        const idCoche = localStorage.getItem("idCocheEditar") || localStorage.getItem("idCocheVerInfo");
+        if (!idCoche || idCoche === "null") {
+            alert("No se ha seleccionado ningún coche para editar.");
+            window.location.href = "PantallaPrincipal.html";
+        }
+
+        // Cargar datos del coche
+        cargarCoche();
+
+        function cargarCoche() {
+            const url = `http://localhost:8080/verInfoCoche?idCoche=${idCoche}`;
+
+            fetch(url)
+                .then(async (response) => {
+                    if (!response.ok) {
+                        const msg = await response.text();
+                        throw new Error(msg || "Error al cargar el coche");
+                    }
+                    return response.json();
+                })
+                .then(coche => {
+                    // Rellenar inputs
+                    document.getElementById("modelo").value = coche.modelo ?? "";
+                    document.getElementById("marca").value = coche.marca ?? "";
+                    document.getElementById("color").value = coche.color ?? "";
+                    document.getElementById("numeroDePlazas").value = coche.numeroDePlazas ?? "";
+                    document.getElementById("fechaDeMatriculacion").value = coche.fechaDeMatriculacion ?? "";
+                    document.getElementById("kilometraje").value = coche.kilometraje ?? "";
+                    document.getElementById("etiqueta").value = coche.etiqueta ?? "";
+                    document.getElementById("precioDia").value = coche.precioDia ?? "";
+                    document.getElementById("consumo").value = coche.consumo ?? "";
+                    document.getElementById("disponible").value = String(coche.disponible ?? true);
+                    document.getElementById("marchas").value = coche.marchas ?? "";
+                    document.getElementById("urlImagen").value = coche.urlImagen ?? "";
+
+                    estadoCarga.textContent = `Editando coche #${idCoche}`;
+                })
+                .catch(err => {
+                    console.error(err);
+                    estadoCarga.textContent = "No se pudo cargar el coche.";
+                    alert(err.message);
+                });
+        }
+
+        function guardarCambios() {
+            const modelo = document.getElementById("modelo").value.trim();
+            const marca = document.getElementById("marca").value;
+            const color = document.getElementById("color").value;
+            const numeroDePlazas = document.getElementById("numeroDePlazas").value;
+            const fechaDeMatriculacion = document.getElementById("fechaDeMatriculacion").value;
+            const kilometraje = document.getElementById("kilometraje").value;
+            const etiqueta = document.getElementById("etiqueta").value;
+            const precioDia = document.getElementById("precioDia").value;
+            const consumo = document.getElementById("consumo").value;
+            const disponible = document.getElementById("disponible").value;
+            const marchas = document.getElementById("marchas").value;
+            const urlImagen = document.getElementById("urlImagen").value.trim();
+
+            if (!modelo || !marca || !color || !numeroDePlazas || !fechaDeMatriculacion || !kilometraje || !etiqueta || !precioDia || !consumo || !marchas || !urlImagen) {
+                alert("Rellena todos los campos antes de guardar.");
+                return;
+            }
+
+            notaEstado.textContent = "Guardando cambios...";
+
+
+            const endpointEditar = "http://localhost:8080/editarCoche";
+
+            const url = `${endpointEditar}?idCoche=${idCoche}&modelo=${modelo}&marca=${marca}&color=${color}&numeroDePlazas=${numeroDePlazas}&fechaDeMatriculacion=${fechaDeMatriculacion}&kilometraje=${kilometraje}&etiqueta=${etiqueta}&precioDia=${precioDia}&consumo=${consumo}&disponible=${disponible}&marchas=${marchas}&urlImagen=${urlImagen}`;
+
+            fetch(url)
+                .then(async (response) => {
+                    if (!response.ok) {
+                        const msg = await response.text();
+                        throw new Error(msg || "Error al guardar cambios");
+                    }
+                    return response.text();
+                })
+                .then(txt => {
+                    if (txt.trim() === "1") {
+                        notaEstado.textContent = "Cambios guardados correctamente.";
+                        alert("Cambios guardados correctamente.");
+                        window.location.href = "PantallaPrincipal.html";
+                    } else {
+                        notaEstado.textContent = "No se pudieron guardar los cambios.";
+                        alert("No se pudieron guardar los cambios. Revisa los datos.");
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    notaEstado.textContent = "Error conectando con el servidor.";
+                    alert(err.message);
+                });
+        }
+
+        // cierre de sesión
+        function cerrarSesion() {
+            localStorage.removeItem("idPropio");
+            localStorage.removeItem("idCocheVerInfo");
+            localStorage.removeItem("idCocheEditar");
+
+            window.location.href = "IniciarSesion.html";
+        }
+    </script>
+</body>
+
+</html>

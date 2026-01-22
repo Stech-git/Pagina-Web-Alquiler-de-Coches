@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Coche - WASABI Renting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .barra-navegacion {
+            width: 100%;
+            height: 70px;
+            background-color: #1e3c72;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contenedor-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 5px;
+        }
+
+        .caja-logo {
+            background-color: #362c2b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .texto-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .contenedor-iconos {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .boton-icono {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .boton-icono svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+            transition: fill 0.3s ease;
+        }
+
+        .boton-icono:hover svg {
+            fill: #a5c9ff;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .barra-navegacion {
+                padding: 0 20px;
+            }
+
+            .texto-logo {
+                display: none;
+            }
+        }
+
+        .contenedor-principal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            min-height: calc(100vh - 70px);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            gap: 30px;
+        }
+
+        .cabecera-seccion {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .titulo-pagina {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3c72;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .linea-titulo {
+            width: 80px;
+            height: 5px;
+            background-color: #1e3c72;
+            border-radius: 3px;
+        }
+
+        .tarjeta-detalle {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .contenedor-imagen {
+            flex: 1 1 500px;
+            position: relative;
+            background-color: #eee;
+            min-height: 400px;
+        }
+
+        .img-coche {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .btn-favorito-flotante {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, background-color 0.2s;
+            z-index: 10;
+        }
+
+        .btn-favorito-flotante:hover {
+            transform: scale(1.1);
+            background-color: white;
+        }
+
+        .btn-favorito-flotante svg {
+            width: 28px;
+            height: 28px;
+            fill: transparent;
+            stroke: #dc3545;
+            stroke-width: 2;
+            transition: all 0.3s ease;
+        }
+
+        .btn-favorito-flotante.activo svg {
+            fill: #dc3545;
+            transform: scale(1.1);
+        }
+
+        .etiqueta-precio {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .etiqueta-disponible {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .disp-si {
+            background: rgba(255, 255, 255, 0.9);
+            color: #28a745;
+            border: 2px solid #28a745;
+        }
+
+        .contenedor-info {
+            flex: 1 1 400px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .header-info {
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 20px;
+        }
+
+        .marca {
+            color: #8898aa;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .modelo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e3c72;
+            line-height: 1.2;
+        }
+
+        .grid-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+
+        .spec-item:hover {
+            transform: translateY(-3px);
+            background-color: #eef2f7;
+        }
+
+        .icono-spec {
+            width: 35px;
+            height: 35px;
+            background: #1e3c72;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .icono-spec svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .texto-spec {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label-spec {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .valor-spec {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+
+        .badge-eco {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .eco-0 {
+            background-color: #00a5e4;
+        }
+
+        .eco-eco {
+            background-color: #008f39;
+        }
+
+        .eco-c {
+            background-color: #008f39;
+        }
+
+        .eco-b {
+            background-color: #fcd116;
+            color: black;
+        }
+
+        .acciones {
+            margin-top: auto;
+            display: flex;
+            gap: 15px;
+            padding-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-alquilar {
+            background-color: #1e3c72;
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .btn-alquilar:hover {
+            background-color: #162d55;
+            transform: translateY(-2px);
+        }
+
+        .btn-volver {
+            background-color: transparent;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .btn-volver:hover {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .propietario-info {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f0f7ff;
+            border: 2px solid #1e3c72;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .label-correo {
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        #propietario-correo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1e3c72;
+        }
+
+        @media (max-width: 800px) {
+            .tarjeta-detalle {
+                flex-direction: column;
+            }
+
+            .contenedor-imagen {
+                min-height: 250px;
+            }
+
+            .etiqueta-precio {
+                font-size: 1.2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .contenedor-info {
+                padding: 30px;
+            }
+
+            .modelo {
+                font-size: 2rem;
+            }
+
+            .propietario-info {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="barra-navegacion">
+        <a href="PantallaPrincipal.html" class="contenedor-logo">
+            <span class="caja-logo">WASABI</span><span class="texto-logo">RENTING</span>
+        </a>
+        <div class="contenedor-iconos">
+            <button class="boton-icono" title="Favoritos" onclick="window.location.href='PantallaFavoritos.html'"><svg
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg></button>
+            <button class="boton-icono" title="Mis Vehículos" onclick="window.location.href='PantallaSubirCoche.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
+                </svg></button>
+            <button class="boton-icono" title="Mi Perfil" onclick="window.location.href='PantallaPerfil.html'"><svg
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Cerrar sesión" onclick="cerrarSesion()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5v-2H5V5h5V3zm10.59 9L17 8.41V11H9v2h8v2.59L20.59 12z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="contenedor-principal">
+        <div class="cabecera-seccion">
+            <h1 class="titulo-pagina">DETALLES DEL VEHÍCULO</h1>
+            <div class="linea-titulo"></div>
+        </div>
+
+        <div class="tarjeta-detalle">
+            <div class="contenedor-imagen">
+                <img id="imgCoche" src="" alt="Coche" class="img-coche">
+
+                <button id="btnFavorito" onclick="anadirOEliminadFavoritos()" class="btn-favorito-flotante"
+                    title="Añadir a favoritos">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                </button>
+
+                <div id="badgeDisponible" class="etiqueta-disponible disp-si">DISPONIBLE</div>
+                <div class="etiqueta-precio">
+                    <span id="precio">0</span>€ <small style="font-size: 0.6em; font-weight:400">/día</small>
+                </div>
+            </div>
+
+            <div class="contenedor-info">
+                <div class="header-info">
+                    <div class="marca" id="marca">MARCA</div>
+                    <h2 class="modelo" id="modelo">Modelo</h2>
+                </div>
+
+                <div class="grid-specs">
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Combustible</span>
+                            <p class="valor-spec" id="consumo">-</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M8 19c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v14zm2-14h2v5h-2V5zm0 9h2v5h-2v-5z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Cambio</span>
+                            <p class="valor-spec" id="marchas">-</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M15 5c-1.1 0-2 .9-2 2v5c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1V7c0-1.1-.9-2-2-2s-2 .9-2 2v6c0 2.21 1.79 4 4 4h8c2.21 0 4-1.79 4-4V7c0-1.1-.9-2-2-2zm2 10H7v-3h10v3z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Plazas</span>
+                            <p class="valor-spec" id="plazas">-</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Kilómetros</span>
+                            <p class="valor-spec" id="km">-</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Etiqueta</span>
+                            <p class="valor-spec"><span id="etiqueta" class="badge-eco">-</span></p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-2.76-2.24-5-5-5zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Color</span>
+                            <p class="valor-spec" id="color" style="text-transform: capitalize;">-</p>
+                        </div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="icono-spec"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
+                            </svg></div>
+                        <div class="texto-spec"><span class="label-spec">Año</span>
+                            <p class="valor-spec" id="ano">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acciones">
+                    <button class="btn btn-volver" onclick="window.history.back()">Volver</button>
+                    <button class="btn btn-alquilar" id="btnAlquilar"
+                        onclick="window.location.href = 'PantallaAlquilar.html'">Alquilar Ahora</button>
+                </div>
+
+                <div class="propietario-info">
+                    <span class="label-correo">Correo Propietario:</span>
+                    <span id="propietario-correo"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const marcaElem = document.getElementById("marca");
+        const modeloElem = document.getElementById("modelo");
+        const precioElem = document.getElementById("precio");
+        const consumoElem = document.getElementById("consumo");
+        const marchasElem = document.getElementById("marchas");
+        const plazasElem = document.getElementById("plazas");
+        const kmElem = document.getElementById("km");
+        const colorElem = document.getElementById("color");
+        const propElem = document.getElementById("propietario-correo");
+        const anoElem = document.getElementById("ano");
+        const imgElem = document.getElementById("imgCoche");
+        const etiquetaElem = document.getElementById("etiqueta");
+        const badgeDisp = document.getElementById("badgeDisponible");
+        const btnFavorito = document.getElementById("btnFavorito");
+
+        // IDS
+        const idCocheVerInfo = localStorage.getItem("idCocheVerInfo");
+        const idPropio = localStorage.getItem("idPropio");
+
+        let cocheEsFavorito = false;
+
+        // Cargamos los datos al entrar
+        cargarInfoCoche();
+
+        // Interruptor, dependiendo de si el corazon esta rojo o no llama a un método u otro
+        function anadirOEliminadFavoritos() {
+            console.log("Intentando cambiar favorito. Estado actual: " + cocheEsFavorito);
+
+            if (!idPropio) {
+                alert("Debes iniciar sesión.");
+                return;
+            }
+
+            if (cocheEsFavorito) {
+                eliminarDeFavoritos();
+            } else {
+                anadirAFavoritos();
+            }
+        }
+
+        function cargarInfoCoche() {
+            const urlComprobar = `http://localhost:8080/comprobarSiCocheEstaEnFavoritos?idUsuario=${idPropio}&idCoche=${idCocheVerInfo}`;
+            const urlInfo = `http://localhost:8080/verInfoCoche?idCoche=${idCocheVerInfo}`;
+
+            // Comprobamos que tenemos el idPropio
+            if (idPropio) {
+                fetch(urlComprobar)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.cocheEnFavoritos == 1) {
+                            console.log("El coche esta guardado en favoritos");
+                            cocheEsFavorito = true;
+                        } else {
+                            console.log("El coche NO esta en favoritos");
+                            cocheEsFavorito = false;
+                        }
+
+
+                        // Info del coche
+                        if (idCocheVerInfo) {
+                            fetch(urlInfo)
+                                .then(response => response.json())
+                                .then(infoCoche => {
+                                    localStorage.setItem("precioDiaCocheSeleccionado", infoCoche.precioDia);
+
+                                    marcaElem.textContent = infoCoche.marca;
+                                    modeloElem.textContent = infoCoche.modelo;
+                                    precioElem.textContent = infoCoche.precioDia;
+                                    consumoElem.textContent = infoCoche.consumo;
+                                    marchasElem.textContent = infoCoche.marchas;
+                                    plazasElem.textContent = infoCoche.numeroDePlazas;
+                                    kmElem.textContent = infoCoche.kilometraje.toLocaleString();
+                                    colorElem.textContent = infoCoche.color;
+
+                                    marcaElem.textContent = infoCoche.marca;
+                                    modeloElem.textContent = infoCoche.modelo;
+                                    precioElem.textContent = infoCoche.precioDia;
+                                    consumoElem.textContent = infoCoche.consumo;
+                                    marchasElem.textContent = infoCoche.marchas;
+                                    plazasElem.textContent = infoCoche.numeroDePlazas;
+                                    kmElem.textContent = infoCoche.kilometraje.toLocaleString();
+                                    colorElem.textContent = infoCoche.color;
+
+                                    let anio = infoCoche.fechaDeMatriculacion.split("-")[0];
+                                    anoElem.textContent = anio;
+
+                                    imgElem.src = infoCoche.urlImagen;
+                                    imgElem.alt = infoCoche.modelo;
+
+                                    etiquetaElem.textContent = infoCoche.etiqueta;
+                                    etiquetaElem.className = "badge-eco";
+                                    if (infoCoche.etiqueta === 'B') etiquetaElem.classList.add('eco-b');
+                                    else if (infoCoche.etiqueta === 'C') etiquetaElem.classList.add('eco-c');
+                                    else if (infoCoche.etiqueta === 'ECO') etiquetaElem.classList.add('eco-eco');
+                                    else if (infoCoche.etiqueta === '0') etiquetaElem.classList.add('eco-0');
+                                    else etiquetaElem.style.backgroundColor = '#999';
+
+                                    // Actualizamos el botón visualmente
+                                    if (cocheEsFavorito) {
+                                        btnFavorito.classList.add("activo");
+                                    } else {
+                                        btnFavorito.classList.remove("activo");
+                                    }
+
+                                    // obtenemos el correo
+                                    let url2 = `http://localhost:8080/verCorreoIdPropietario?idUsuario=${infoCoche.idPropietario}`;
+
+                                    fetch(url2)
+                                        .then(res => res.text())
+                                        .then(correo => {
+                                            propElem.textContent = correo;
+                                        }).catch(error => console.error(error));
+
+                                }).catch(error => console.error(error));
+                        }
+                    })
+                    .catch(error => console.error(error));
+            }
+        }
+
+        function eliminarDeFavoritos() {
+            const url = `http://localhost:8080/eliminarFavorito?idUsuario=${idPropio}&idCoche=${idCocheVerInfo}`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+
+                    if (data.EliminarFavoritoCorrecto === 1) {
+                        btnFavorito.classList.remove("activo");
+                        cocheEsFavorito = false;
+                        console.log("Eliminado de favoritos");
+                    } else {
+                        alert("ERROR! No se pudo eliminar de favoritos");
+                    }
+                }).catch(error => console.error(error));
+        }
+
+        function anadirAFavoritos() {
+            const url = `http://localhost:8080/anadirFavorito?idUsuario=${idPropio}&idCoche=${idCocheVerInfo}`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+
+                    if (data.añadirfavoritoCorrecto === 1) {
+                        btnFavorito.classList.add("activo");
+                        cocheEsFavorito = true;
+                        console.log("Añadido a favoritos");
+                    } else {
+                        alert("ERROR! No se puede guardar a favoritos este coche");
+                    }
+                }).catch(error => console.error(error));
+        }
+
+        // cierre de sesión
+        function cerrarSesion() {
+            localStorage.removeItem("idPropio");
+            localStorage.removeItem("idCocheVerInfo");
+            localStorage.removeItem("idCocheEditar");
+
+            window.location.href = "IniciarSesion.html";
+        }
+    </script>
+
+</body>
+
+</html>

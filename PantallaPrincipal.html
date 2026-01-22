@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler de Coches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .barra-navegacion {
+            width: 100%;
+            height: 70px;
+            background-color: #1e3c72;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .contenedor-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 5px;
+        }
+
+        .caja-logo {
+            background-color: #362c2b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .texto-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .contenedor-iconos {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .boton-icono {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .boton-icono svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+            transition: fill 0.3s ease;
+        }
+
+        .boton-icono:hover svg {
+            fill: #a5c9ff;
+            transform: scale(1.1);
+        }
+
+        .barra-filtros {
+            width: 100%;
+            height: 80px;
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .filtros-izquierda {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-right: 15px;
+            align-items: center;
+            height: 100%;
+            -webkit-overflow-scrolling: touch;
+            flex-grow: 1;
+        }
+
+        .filtros-izquierda::-webkit-scrollbar {
+            display: none;
+        }
+
+        .select-filtro {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            border-radius: 4px;
+            padding: 10px 35px 10px 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            white-space: nowrap;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23666%22%3E%3Cpath%20d%3D%22M7.41%208.59L12%2013.17l4.59-4.58L18%2010l-6%206-6-6%201.41-1.41z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 16px;
+        }
+
+        .select-filtro:hover,
+        .select-filtro:focus {
+            border-color: #1e3c72;
+            outline: none;
+        }
+
+        .filtros-derecha {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .boton-buscar {
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+
+        .boton-buscar:hover {
+            background-color: #162d55;
+        }
+
+        .contenido-principal {
+            padding: 40px 5%;
+            min-height: 100vh;
+            background-color: #ffffff;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            justify-items: center;
+
+            /* AGREGA ESTA LÍNEA */
+            align-items: start;
+        }
+
+        .tarjeta-coche {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tarjeta-coche:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .contenedor-imagen {
+            position: relative;
+            height: 220px;
+            width: 100%;
+            background-color: #eef;
+        }
+
+        .contenedor-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cuerpo-tarjeta {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .titulo-coche {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0a2d61;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .subtitulo-coche {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .detalles-coche {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .etiqueta-detalle {
+            background-color: #f4f7f6;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .seccion-precio {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .precio-cantidad {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .precio-unidad {
+            font-size: 14px;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .acciones-tarjeta {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .boton-ver-coche {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+        }
+
+        .boton-ver-coche:hover {
+            background-color: #218838;
+        }
+
+
+        @media (max-width: 1100px) {
+            .contenido-principal {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .barra-navegacion {
+                padding: 0 20px;
+            }
+
+            .barra-filtros {
+                padding: 0 20px;
+            }
+
+            .texto-logo {
+                display: none;
+            }
+
+            .boton-buscar {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+
+            .contenido-principal {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjeta-coche {
+                max-width: 100%;
+            }
+        }
+
+
+        .barra-filtros-container {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+        }
+
+        .barra-principal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            gap: 15px;
+        }
+
+        .filtros-siempre-visibles {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .boton-toggle {
+            background: #f0f4f8;
+            border: 1px solid #1e3c72;
+            color: #1e3c72;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .panel-avanzado {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+            background: #fdfdfd;
+        }
+
+        .panel-avanzado.abierto {
+            max-height: 500px;
+            border-top: 1px solid #eee;
+        }
+
+        .contenedor-interior {
+            padding: 20px 5% 30px 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .grupo-selects-extra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .grupo-rangos-extra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .grupo-rango {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .grupo-rango label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e3c72;
+            text-transform: uppercase;
+        }
+
+        .input-rango {
+            width: 90px;
+            padding: 6px;
+            border: 1px solid #dcdcdc;
+            border-radius: 4px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 992px) {
+            .barra-principal {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filtros-derecha,
+            .boton-buscar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="barra-navegacion">
+        <a href="PantallaPrincipal.html" class="contenedor-logo">
+            <span class="caja-logo">WASABI</span><span class="texto-logo">RENTING</span>
+        </a>
+        <div class="contenedor-iconos">
+            <button class="boton-icono" title="Favoritos" onclick="window.location.href='PantallaFavoritos.html'"><svg
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg></button>
+            <button class="boton-icono" title="Mis Vehículos" onclick="window.location.href='PantallaSubirCoche.html'">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Mi Perfil" onclick="window.location.href='PantallaPerfil.html'"><svg
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+            </button>
+            <button class="boton-icono" title="Cerrar sesión" onclick="cerrarSesion()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5v-2H5V5h5V3zm10.59 9L17 8.41V11H9v2h8v2.59L20.59 12z" />
+                </svg>
+            </button>
+
+
+        </div>
+    </nav>
+
+    <div class="barra-filtros-container">
+        <div class="barra-principal">
+            <div class="filtros-siempre-visibles">
+                <select class="select-filtro" id="filtro-marca" onchange="cargarModelosDinamicos(this.value)">
+                    <option value="">Marca</option>
+                </select>
+                <select class="select-filtro" id="filtro-modelo">
+                    <option value="">Modelo</option>
+                </select>
+                <select class="select-filtro" id="filtro-color">
+                    <option value="">Color</option>
+                </select>
+                <select class="select-filtro" id="filtro-etiqueta">
+                    <option value="">Etiqueta</option>
+                </select>
+                <select class="select-filtro" id="filtro-marchas">
+                    <option value="">Transmisión</option>
+                    <option value="Manual">Manual</option>
+                    <option value="Automático">Automático</option>
+                </select>
+
+                <button class="boton-toggle" onclick="toggleFiltros()">
+                    <svg viewBox="0 0 24 24" width="16">
+                        <path
+                            d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+                    </svg>
+                    Más filtros
+                </button>
+            </div>
+
+            <div class="filtros-derecha">
+                <button class="boton-buscar" onclick="aplicarBusqueda()">Aplicar búsqueda</button>
+            </div>
+        </div>
+
+        <div class="panel-avanzado" id="panel-avanzado">
+            <div class="contenedor-interior">
+
+                <div class="grupo-selects-extra">
+                    <select class="select-filtro" id="filtro-consumo">
+                        <option value="">Consumo</option>
+                    </select>
+                    <select class="select-filtro" id="filtro-plazas">
+                        <option value="">Plazas</option>
+                        <option value="2">2</option>
+                        <option value="5">4</option>
+                        <option value="5">5</option>
+                        <option value="7">7</option>
+                        <option value="8">8 o más</option>
+                    </select>
+                </div>
+
+                <div class="grupo-rangos-extra">
+                    <div class="grupo-rango">
+                        <label>Años:</label>
+                        <input type="number" id="ano-min" placeholder="Desde" min="0"
+                            onkeypress="if(this.value.length >= 4) return false;" class="input-rango">
+                        <input type="number" id="ano-max" placeholder="Hasta" min="0"
+                            onkeypress="if(this.value.length >= 4) return false;" class="input-rango">
+                    </div>
+
+                    <div class="grupo-rango">
+                        <label>KM:</label>
+                        <input type="number" id="km-min" placeholder="Mín" min="0" class="input-rango">
+                        <input type="number" id="km-max" placeholder="Máx" min="0" class="input-rango">
+                    </div>
+
+                    <div class="grupo-rango">
+                        <label>Precio:</label>
+                        <input type="number" id="precio-min" placeholder="Mín" min="0" class="input-rango">
+                        <input type="number" id="precio-max" placeholder="Máx" min="0" class="input-rango">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="contenido-principal" id="contenido-principal">
+
+    </main>
+
+    <script>
+        // Variables 
+        const containerPrincipal = document.getElementById("contenido-principal");
+
+
+        cargarListaCoches()
+        function cargarListaCoches() {
+            const url = `http://localhost:8080/listarCoches`;
+            // Llamamos al servidor
+            fetch(url)
+                .then(response => response.json())
+                .then(listaDeCochesJSON => {
+                    // Recorremos cada coche
+                    listaDeCochesJSON.forEach(coche => {
+                        console.log("URL Drive: " + coche.urlImagen)
+
+                        const anio = coche.fechaDeMatriculacion.substring(0, 4);
+                        let tarjetaCoche =
+                            `<div class="tarjeta-coche">
+                        
+                        <div class="contenedor-imagen">
+                            <img src="${coche.urlImagen}" alt="${coche.modelo}">
+                        </div>
+
+                        <div class="cuerpo-tarjeta">
+                            
+                            <h3 class="titulo-coche">${coche.modelo}</h3>
+                            
+                            <div class="subtitulo-coche">${coche.marca} • ${coche.color}</div>
+
+                            <div class="seccion-precio">
+                                <span class="precio-cantidad">${coche.precioDia} €</span>
+                                <span class="precio-unidad">/ día</span>
+                            </div>
+
+                            <div class="detalles-coche">
+                                <span class="etiqueta-detalle">${anio}</span>
+                                <span class="etiqueta-detalle">${coche.marchas}</span>
+                                <span class="etiqueta-detalle">Etiqueta ${coche.etiqueta}</span>
+                            </div>
+
+                            <div class="acciones-tarjeta">
+                                <button class="boton-ver-coche" onclick="verDetalleCoche(${coche.id})">
+                                    Ver coche
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+
+                        containerPrincipal.innerHTML += tarjetaCoche;
+                    });
+
+                }).catch(error => console.error(error));
+        }
+
+        function verDetalleCoche(id) {
+            // Lo guardamos en el local storage, ya que luego llamamos a un endpoint 
+            // que muestra toda la info mediante el id
+            localStorage.setItem("idCocheVerInfo", id);
+
+            window.location.href = "PantallaVerInfoCoche.html";
+        }
+
+        function guardarFavorito(id) {
+            console.log("Coche ID " + id + " añadido a favoritos");
+        }
+
+
+        // Para abrir y cerrar la sección de "más filtros"
+        function toggleFiltros() {
+            const panel = document.getElementById("panel-avanzado");
+            panel.classList.toggle("abierto");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (document.getElementById("filtro-marca")) {
+                cargarOpciones("http://localhost:8080/listadoMarcas", "filtro-marca");
+                cargarOpciones("http://localhost:8080/listadoColores", "filtro-color");
+                cargarOpciones("http://localhost:8080/listadoEtiquetas", "filtro-etiqueta");
+                cargarOpciones("http://localhost:8080/listadoConsumo", "filtro-consumo");
+            }
+
+
+            document.querySelectorAll('.input-rango').forEach(input => {
+                input.addEventListener('input', () => {
+                    if (input.value < 0) input.value = 0;
+                });
+            });
+        });
+
+        // Funcion genérica que va construyendo las opciones en los selectores
+        function cargarOpciones(url, idSelect) {
+            fetch(url)
+                .then(respuesta => {
+                    if (!respuesta.ok) throw new Error("Error en: " + url);
+                    return respuesta.json();
+                })
+                .then(listaDeDatos => {
+                    const selectorHTML = document.getElementById(idSelect);
+                    if (!selectorHTML) return;
+
+                    console.log("Cargando datos en " + idSelect, listaDeDatos);
+
+                    listaDeDatos.forEach(datoIndividual => {
+                        const nuevaOpcion = document.createElement("option");
+                        nuevaOpcion.value = datoIndividual;
+                        nuevaOpcion.textContent = datoIndividual;
+                        selectorHTML.appendChild(nuevaOpcion);
+                    });
+                })
+                .catch(error => console.error("Error en " + idSelect + ": ", error));
+        }
+
+        // Los modelos los cargo aparte porque estos tienen una condicion
+        function cargarModelosDinamicos(marcaElegida) {
+            const selectorModelo = document.getElementById("filtro-modelo");
+            selectorModelo.innerHTML = '<option value="">Modelo</option>';
+
+            // No muestra nada si no se ha seleccionado marca
+            if (!marcaElegida) return;
+
+            const urlModelos = "http://localhost:8080/listadoModelos?marca=" + encodeURIComponent(marcaElegida);
+
+            // Con la misma logica anterior, relleno los modelos
+            fetch(urlModelos)
+                .then(res => res.json())
+                .then(listaModelos => {
+                    listaModelos.forEach(m => {
+                        const opt = document.createElement("option");
+                        opt.value = m;
+                        opt.textContent = m;
+                        selectorModelo.appendChild(opt);
+                    });
+                })
+                .catch(err => console.error("Error en modelos:", err));
+        }
+
+        // Funcion para mostrar la lista de coches con los filtros aplicados
+        function aplicarBusqueda() {
+            console.log("Iniciando búsqueda...");
+
+            // Creamos el objeto que construye la URL: ?marca=Audi&color=Rojo...
+            const params = new URLSearchParams();
+
+            // Aqui se asignara el id del HTML al parametro de JAVA correspondiente
+            const mapaFiltros = {
+                "filtro-marca": "marca",
+                "filtro-modelo": "modelo",
+                "filtro-color": "color",
+                "filtro-etiqueta": "etiqueta",
+                "filtro-marchas": "marchas",
+                "filtro-consumo": "consumo",
+                "filtro-plazas": "numeroDePlazas",
+                "ano-min": "anoMin",
+                "ano-max": "anoMax",
+                "km-min": "kilometrajeMin",
+                "km-max": "kilometrajeMax",
+                "precio-min": "precioDiaMin",
+                "precio-max": "precioDiaMax"
+            };
+
+            // Capturamos los valores del mapa
+            for (const [idHTML, nombreParametro] of Object.entries(mapaFiltros)) {
+                const elemento = document.getElementById(idHTML);
+
+                if (elemento && elemento.value.trim() !== "") {
+                    // Ya limite los numero negativos, y aqui lo reafirmo enviando por defecto 0 si es que se escapa algun negativo
+                    if (elemento.type === "number" && parseFloat(elemento.value) < 0) {
+                        params.append(nombreParametro, "0");
+                    } else {
+                        params.append(nombreParametro, elemento.value.trim());
+                    }
+                }
+            }
+
+            // Asigno los parametos a la url que declare: new URLSearchParams(); parseados a String
+            const urlBusqueda = `http://localhost:8080/buscarConFiltros?${params.toString()}`;
+
+            console.log("Enviando búsqueda a Java:", urlBusqueda);
+
+
+            // Limpiamos el contenedor antes de la nueva carga 
+            document.getElementById("contenido-principal").innerHTML = "";
+
+            // Ejecutamos la carga con la nueva URL filtrada
+            actualizarListaConFiltros(urlBusqueda);
+        }
+
+        // Funcion que usa la misma logica del primero, que carga todos los coches
+        function actualizarListaConFiltros(url) {
+            fetch(url)
+                .then(res => res.json())
+                .then(cochesFiltrados => {
+                    const container = document.getElementById("contenido-principal");
+
+                    if (cochesFiltrados.length === 0) {
+                        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                                        <h3>No se han encontrado coches con esos criterios</h3>
+                                       </div>`;
+                        return;
+                    }
+
+                    cochesFiltrados.forEach(coche => {
+                        const anio = coche.fechaDeMatriculacion.substring(0, 4);
+                        let tarjeta = `
+                    <div class="tarjeta-coche">
+                        <div class="contenedor-imagen">
+                            <img src="${coche.urlImagen}" alt="${coche.modelo}">
+                        </div>
+                        <div class="cuerpo-tarjeta">
+                            <h3 class="titulo-coche">${coche.modelo}</h3>
+                            <div class="subtitulo-coche">${coche.marca} • ${coche.color}</div>
+                            <div class="seccion-precio">
+                                <span class="precio-cantidad">${coche.precioDia} €</span>
+                                <span class="precio-unidad">/ día</span>
+                            </div>
+                            <div class="detalles-coche">
+                                <span class="etiqueta-detalle">${anio}</span>
+                                <span class="etiqueta-detalle">${coche.marchas}</span>
+                                <span class="etiqueta-detalle">Etiqueta ${coche.etiqueta}</span>
+                            </div>
+                            <div class="acciones-tarjeta">
+                                <button class="boton-ver-coche" onclick="verDetalleCoche(${coche.id})">
+                                    Ver coche
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                        container.innerHTML += tarjeta;
+                    });
+                })
+                .catch(err => console.error("Error en la búsqueda filtrada:", err));
+        }
+
+        // cierre de sesión
+        function cerrarSesion() {
+            localStorage.removeItem("idPropio");
+            localStorage.removeItem("idCocheVerInfo");
+            localStorage.removeItem("idCocheEditar");
+
+            window.location.href = "IniciarSesion.html";
+        }
+
+    </script>
+</body>
+
+</html>
